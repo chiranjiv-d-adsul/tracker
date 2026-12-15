@@ -1,550 +1,293 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Fitness Journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyFit Journey</title>
+<meta name="claude:search" content="A personal healthy weight-gain and home fitness tracker. It has a staged protein plan, a daily meal plan, a beginner home workout, a protein counter, a daily habit checklist, a weight log with progress bar and a 30-day consistency challenge. Purple card layout with light and dark themes. Similar to a habit tracker or nutrition planner.">
 <style>
-:root {
-  --bg: #f6f7fb;
-  --surface: #fff;
-  --ink: #182230;
-  --muted: #788394;
-  --line: #e9edf2;
-  --primary: #6558e8;
-  --green: #159b72;
-  --soft-purple: #efedff;
-  --soft-green: #e9f7f1;
-  --soft-orange: #fff3e6;
-  --shadow: 0 5px 22px rgba(30,40,70,.045);
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-button, input { font: inherit; }
-.app { max-width: 1180px; margin: auto; padding: 28px 22px; }
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 26px;
-}
-.brand { display:flex; align-items:center; gap:12px; }
-.logo {
-  width: 43px; height: 43px; border-radius: 13px;
-  display:grid; place-items:center;
-  color:white; background:var(--primary); font-weight:800;
-}
-.brand h2 { margin:0; font-size:18px; }
-.brand p { margin:3px 0 0; color:var(--muted); font-size:12px; }
-.date-label { color:var(--muted); font-size:13px; }
-.hero {
-  background: linear-gradient(120deg,#28204f,#5144a8 65%,#7768e8);
-  color:white;
-  border-radius:22px;
-  padding:30px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
-  margin-bottom:22px;
-  overflow:hidden;
-}
-.hero h1 { font-size:30px; margin:0 0 9px; }
-.hero p { color:#dedaff; margin:0; max-width:500px; line-height:1.6; }
-.hero-pill {
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:15px;
-  padding:16px 22px;
-  min-width:150px;
-}
-.hero-pill strong { display:block; font-size:27px; }
-.hero-pill span { font-size:12px; color:#e2ddff; }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-  margin-bottom:22px;
-}
-.card {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:20px;
-  box-shadow:var(--shadow);
-  min-width:0;
-}
-.stat-label { color:var(--muted); font-size:13px; }
-.stat-value { font-size:27px; font-weight:750; margin:8px 0 4px; }
-.stat-note { color:var(--muted); font-size:12px; }
-.layout {
-  display:grid;
-  grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);
-  gap:18px;
-  align-items:start;
-}
-.section-title {
-  display:flex; justify-content:space-between;
-  align-items:center; gap:12px; margin-bottom:16px;
-}
-.section-title h2 { font-size:18px; margin:0; }
-.section-title span { font-size:12px; color:var(--muted); }
-.meal {
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:16px;
-  margin-bottom:12px;
-}
-.meal-head {
-  display:flex; justify-content:space-between;
-  align-items:center; gap:10px;
-}
-.meal-name { font-weight:700; }
-.meal-time { font-size:12px; color:var(--muted); margin-top:3px; }
-.protein {
-  color:var(--green);
-  background:var(--soft-green);
-  padding:6px 10px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-}
-.meal ul { padding-left:19px; color:#566274; font-size:13px; line-height:1.9; margin-bottom:0; }
-.progress {
-  height:9px; background:#edf0f5;
-  border-radius:20px; overflow:hidden; margin:12px 0;
-}
-.progress > div {
-  height:100%; width:0%;
-  background:var(--green);
-  border-radius:20px;
-  transition:width .25s;
-}
-.target-box {
-  background:var(--soft-purple);
-  border-radius:13px;
-  padding:15px;
-  margin:15px 0;
-}
-.target-box strong { color:var(--primary); font-size:24px; }
-.target-box p { color:#655e8b; font-size:12px; margin:4px 0 0; }
-.check {
-  display:flex; align-items:center; gap:10px;
-  padding:12px 0; border-bottom:1px solid var(--line);
-  font-size:13px; cursor:pointer;
-}
-.check:last-child { border:0; }
-.check input { accent-color:var(--primary); width:17px; height:17px; }
-.muted { color:var(--muted); font-size:12px; line-height:1.6; }
-input[type="number"], input[type="date"] {
-  width:100%; padding:11px;
-  border:1px solid var(--line); border-radius:9px;
-  outline:none; background:white; margin:6px 0 12px;
-}
-button {
-  border:0; border-radius:9px;
-  padding:11px 15px; cursor:pointer;
-  background:var(--primary); color:white;
-  font-weight:600; font-size:13px;
-}
-button.secondary { background:#eef0f5; color:#475467; }
-.weight-list { margin-top:14px; }
-.weight-row {
-  display:flex; justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  padding:10px 0; font-size:13px;
-}
-.day-grid {
-  display:grid; grid-template-columns:repeat(7,1fr); gap:8px;
-}
-.day {
-  background:#f0efff; color:var(--primary);
-  padding:12px 4px; border-radius:9px;
-  text-align:center; font-size:12px;
-}
-.day strong { display:block; margin-top:5px; font-size:11px; }
-.tag {
-  display:inline-block; padding:5px 9px;
-  border-radius:20px; background:#f1f3f7;
-  color:#596477; font-size:11px;
-}
-.two-col {
-  display:grid; grid-template-columns:1fr 1fr; gap:12px;
-}
-.footer { text-align:center; padding:25px 0; color:var(--muted); font-size:12px; }
-@media(max-width:850px) {
-  .grid { grid-template-columns:repeat(2,1fr); }
-  .layout { grid-template-columns:1fr; }
-}
-@media(max-width:520px) {
-  .app { padding:17px 12px; }
-  .hero { padding:22px; flex-direction:column; align-items:flex-start; }
-  .hero h1 { font-size:24px; }
-  .hero-pill { width:100%; }
-  .grid { gap:9px; }
-  .card { padding:15px; }
-  .stat-value { font-size:22px; }
-  .day-grid { grid-template-columns:repeat(4,1fr); }
-}
+:root{--bg:#f5f6fa;--card:#fff;--text:#202536;--muted:#727b8e;--primary:#6558e8;--soft:#eeecff;--line:#e9eaf0;--green:#16865b;--note:#fff8e8;--noteb:#f3e4bd;--notet:#705b25;--track:#e9edf3;--danger:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1119;--card:#191c28;--text:#e8eaf2;--muted:#9ba3b8;--primary:#8b80ff;--soft:#26264a;--line:#2a2e40;--green:#3fc990;--note:#2a2514;--noteb:#4a4020;--notet:#e2cf94;--track:#2a2e40;--danger:#e0574a}}
+:root[data-theme="dark"]{--bg:#0f1119;--card:#191c28;--text:#e8eaf2;--muted:#9ba3b8;--primary:#8b80ff;--soft:#26264a;--line:#2a2e40;--green:#3fc990;--note:#2a2514;--noteb:#4a4020;--notet:#e2cf94;--track:#2a2e40;--danger:#e0574a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.5}
+.container{max-width:1120px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.brand{font-size:19px;font-weight:800}.brand span{color:var(--primary)}
+.tag{background:var(--soft);color:var(--primary);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+h1{font-size:30px;margin:0 0 8px}h2{font-size:21px;margin:0 0 6px}h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);margin:6px 0}
+.hero{background:linear-gradient(120deg,#29234f,#6558e8);color:#fff;padding:28px;border-radius:20px;margin-bottom:20px}
+.hero p{color:#e1defc;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 8px}
+.stat,.card,.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:6px}
+.section{margin-top:32px}.section-head{margin-bottom:14px}
+.grid,.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.step-number,.time{font-size:12px;color:var(--primary);font-weight:800;letter-spacing:1px}
+.target{font-size:24px;font-weight:800;margin:6px 0}
+.pill{display:inline-block;background:var(--soft);color:var(--primary);padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.food{margin:10px 0;padding-left:18px;line-height:1.8}
+.protein{font-weight:800;color:var(--green)}
+.note{background:var(--note);border:1px solid var(--noteb);padding:14px;border-radius:12px;color:var(--notet);font-size:13px;margin-top:14px}
+.exercise{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.exercise:last-child{border:0}.exercise span:last-child{color:var(--muted);white-space:nowrap}
+.checklist label{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+input[type=checkbox]{accent-color:var(--primary);width:18px;height:18px}
+input[type=number],input[type=date],select{padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--card);color:var(--text);max-width:100%}
+button{background:var(--primary);color:#fff;border:0;padding:11px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+button.sec{background:#475467}button.del{background:var(--danger);padding:6px 11px;font-size:13px}
+button.sm{padding:4px 12px;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.cnt{display:flex;align-items:center;gap:10px}.cnt b{min-width:18px;text-align:center}
+.bar{height:12px;background:var(--track);border-radius:20px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;background:var(--green);width:0;transition:width .3s}
+.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.form div{display:flex;flex-direction:column;gap:4px}
+.msg{color:var(--danger);min-height:1.3em;margin:8px 0 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.days label{display:flex;gap:8px;align-items:center;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.steps{grid-template-columns:1fr}h1{font-size:26px}.container{padding:18px 14px 45px}.hero{padding:22px}}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="container">
 
-<header class="topbar">
-  <div class="brand">
-    <div class="logo">M</div>
-    <div>
-      <h2>MyFit Journey</h2>
-      <p>Consistency over perfection</p>
-    </div>
-  </div>
-  <div class="date-label" id="today"></div>
-</header>
+<header><div class="brand">MY<span>FIT</span> JOURNEY</div><div class="tag">BEGINNER · HOME FITNESS</div></header>
 
 <section class="hero">
-  <div>
-    <span class="tag">MY PERSONAL FITNESS PLAN</span>
-    <h1>Build strength.<br>Gain healthy weight.</h1>
-    <p>A simple, sustainable routine to help me become stronger, healthier and fitter for life.</p>
-  </div>
-  <div class="hero-pill">
-    <strong>65 kg</strong>
-    <span>My long-term weight goal</span>
-  </div>
+  <h1>Build strength. Gain weight. Stay consistent.</h1>
+  <p>A sustainable journey focused on healthy weight gain, strength and lifelong habits.</p>
 </section>
 
-<section class="grid">
-  <div class="card">
-    <div class="stat-label">Current weight</div>
-    <div class="stat-value">50 kg</div>
-    <div class="stat-note">Starting point</div>
-  </div>
-  <div class="card">
-    <div class="stat-label">Height</div>
-    <div class="stat-value">173 cm</div>
-    <div class="stat-note">Age: 23 years</div>
-  </div>
-  <div class="card">
-    <div class="stat-label">Weight goal</div>
-    <div class="stat-value">65 kg</div>
-    <div class="stat-note">15 kg difference</div>
-  </div>
-  <div class="card">
-    <div class="stat-label">Daily meals</div>
-    <div class="stat-value">4</div>
-    <div class="stat-note">Breakfast to dinner</div>
-  </div>
-</section>
-
-<div class="layout">
-  <div>
-    <section class="card">
-      <div class="section-title">
-        <h2>Today's meal plan</h2>
-        <span>4 meals</span>
-      </div>
-
-      <div class="meal">
-        <div class="meal-head">
-          <div>
-            <div class="meal-name">01 · Breakfast</div>
-            <div class="meal-time">8:00 AM</div>
-          </div>
-          <span class="protein">~20 g protein</span>
-        </div>
-        <ul>
-          <li>2 whole eggs</li>
-          <li>250 ml milk</li>
-          <li>Small serving of oats or toast</li>
-        </ul>
-      </div>
-
-      <div class="meal">
-        <div class="meal-head">
-          <div>
-            <div class="meal-name">02 · Lunch</div>
-            <div class="meal-time">1:00 PM</div>
-          </div>
-          <span class="protein">~14 g protein</span>
-        </div>
-        <ul>
-          <li>Rice – comfortable portion</li>
-          <li>150 g cooked dal</li>
-          <li>Cooked vegetables</li>
-        </ul>
-      </div>
-
-      <div class="meal">
-        <div class="meal-head">
-          <div>
-            <div class="meal-name">03 · Evening snack</div>
-            <div class="meal-time">4:30 PM</div>
-          </div>
-          <span class="protein">~1–7 g protein</span>
-        </div>
-        <ul>
-          <li>Banana or another tolerated fruit</li>
-          <li>Optional small serving of curd</li>
-        </ul>
-      </div>
-
-      <div class="meal">
-        <div class="meal-head">
-          <div>
-            <div class="meal-name">04 · Dinner</div>
-            <div class="meal-time">8:00 PM</div>
-          </div>
-          <span class="protein">~8 g protein</span>
-        </div>
-        <ul>
-          <li>2 rotis</li>
-          <li>Cooked vegetables</li>
-          <li>Optional additional protein source as tolerated</li>
-        </ul>
-      </div>
-
-      <p class="muted">
-        Approximate protein values. Actual intake depends on portion sizes
-        and ingredients. This is a starting meal structure, not a complete
-        calorie prescription.
-      </p>
-    </section>
-
-    <section class="card">
-      <div class="section-title">
-        <h2>My protein progression</h2>
-        <span>Gradual approach</span>
-      </div>
-      <div class="target-box">
-        <div class="stat-label">Initial target discussed</div>
-        <strong>40–45 g / day</strong>
-        <p>Build consistency before increasing.</p>
-      </div>
-      <div class="meal">
-        <div class="meal-head">
-          <strong>Stage 1 · Getting started</strong>
-          <span class="protein">40–45 g</span>
-        </div>
-        <p class="muted">Establish regular meals and comfortable portions.</p>
-      </div>
-      <div class="meal">
-        <div class="meal-head">
-          <strong>Stage 2 · Building up</strong>
-          <span class="protein">50–65 g</span>
-        </div>
-        <p class="muted">Increase gradually when ready and medically appropriate.</p>
-      </div>
-      <div class="meal">
-        <div class="meal-head">
-          <strong>Stage 3 · Strength building</strong>
-          <span class="protein">70–80 g</span>
-        </div>
-        <p class="muted">A future target to discuss based on health and training.</p>
-      </div>
-      <div class="meal">
-        <div class="meal-head">
-          <strong>Long-term option</strong>
-          <span class="protein">80–90 g</span>
-        </div>
-        <p class="muted">Potential target for consistent strength training.</p>
-      </div>
-      <p class="muted">
-        These are stages, not a compulsory weekly schedule. Don't increase
-        automatically or force protein intake.
-      </p>
-    </section>
-
-    <section class="card">
-      <div class="section-title">
-        <h2>Weekly workout routine</h2>
-        <span>Beginner · Home</span>
-      </div>
-      <div class="meal">
-        <strong>Monday · Full Body A</strong>
-        <p class="muted">Wall/knee push-ups · Squats · Glute bridges · Bird dogs · Plank</p>
-      </div>
-      <div class="meal">
-        <strong>Tuesday · Recovery</strong>
-        <p class="muted">Easy walking or rest</p>
-      </div>
-      <div class="meal">
-        <strong>Wednesday · Full Body B</strong>
-        <p class="muted">Reverse lunges · Incline push-ups · Glute bridges · Superman · Dead bug</p>
-      </div>
-      <div class="meal">
-        <strong>Thursday · Recovery</strong>
-        <p class="muted">Rest and light movement</p>
-      </div>
-      <div class="meal">
-        <strong>Friday · Full Body A</strong>
-        <p class="muted">Repeat Monday's workout</p>
-      </div>
-      <div class="meal">
-        <strong>Saturday & Sunday</strong>
-        <p class="muted">Walking, mobility and recovery</p>
-      </div>
-      <p class="muted">
-        Begin gently and progress only when comfortable. Have a clinician
-        advise you on exercise intensity given your current low weight.
-      </p>
-    </section>
-  </div>
-
-  <aside>
-    <section class="card">
-      <div class="section-title">
-        <h2>Daily habits</h2>
-        <span id="habitCount">0/6</span>
-      </div>
-      <div class="progress"><div id="habitBar"></div></div>
-      <div id="habits">
-        <label class="check"><input type="checkbox"> Breakfast completed</label>
-        <label class="check"><input type="checkbox"> Lunch completed</label>
-        <label class="check"><input type="checkbox"> Evening snack completed</label>
-        <label class="check"><input type="checkbox"> Dinner completed</label>
-        <label class="check"><input type="checkbox"> Movement or workout</label>
-        <label class="check"><input type="checkbox"> Sleep routine followed</label>
-      </div>
-      <button class="secondary" id="resetHabits">Reset checklist</button>
-    </section>
-
-    <section class="card">
-      <div class="section-title"><h2>Weight tracker</h2></div>
-      <label class="muted" for="weightDate">Date</label>
-      <input type="date" id="weightDate">
-      <label class="muted" for="weightInput">Weight in kg</label>
-      <input type="number" id="weightInput" min="1" max="300" step="0.1" placeholder="e.g. 50.2">
-      <button id="saveWeight">Save weight</button>
-      <div id="weightSummary" class="target-box">
-        <div class="stat-label">Progress towards goal</div>
-        <strong>50 → 65 kg</strong>
-        <p>15 kg long-term difference</p>
-      </div>
-      <div id="weightRecords" class="weight-list"></div>
-    </section>
-
-    <section class="card">
-      <div class="section-title"><h2>My profile</h2></div>
-      <div class="meal">
-        <div class="stat-label">Diet preference</div>
-        <strong>Mostly vegetarian</strong>
-      </div>
-      <div class="meal">
-        <div class="stat-label">Eggs & dairy</div>
-        <strong>Included</strong>
-      </div>
-      <div class="meal">
-        <div class="stat-label">Non-veg</div>
-        <strong>Optional when available</strong>
-      </div>
-      <div class="meal">
-        <div class="stat-label">Training location</div>
-        <strong>Home · Beginner</strong>
-      </div>
-      <div class="meal">
-        <div class="stat-label">Equipment</div>
-        <strong>No equipment</strong>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-title"><h2>My daily reminders</h2></div>
-      <p class="muted">• Eat regular meals.</p>
-      <p class="muted">• Drink water throughout the day.</p>
-      <p class="muted">• Get 7–9 hours of sleep.</p>
-      <p class="muted">• Focus on consistency, not perfection.</p>
-    </section>
-  </aside>
+<div class="stats">
+  <div class="stat"><small>Current weight</small><strong id="sCur">50 kg</strong></div>
+  <div class="stat"><small>Target weight</small><strong>65 kg</strong></div>
+  <div class="stat"><small>Height · Age</small><strong>173 cm · 23</strong></div>
+  <div class="stat"><small>BMI</small><strong id="sBmi">16.7</strong></div>
 </div>
+<div class="note">Your BMI is below 18.5. Arrange a routine medical assessment before substantially increasing your food intake or starting intense training.</div>
 
-<footer class="footer">
-  MYFIT JOURNEY · Small steps. Strong habits. Lifelong fitness.
-</footer>
+<section class="section">
+  <div class="section-head"><h2>01. Your 4-Step Protein Plan</h2><p>These are stages, not deadlines. Move up only when the current stage feels comfortable.</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-number">STEP 01</div><h3>Build your foundation</h3><div class="target">40–45 g / day</div><span class="pill">Starting stage</span>
+      <ul class="food"><li>Eggs</li><li>Milk or curd</li><li>Dal and rice</li><li>Oats or other familiar breakfast foods</li></ul></div>
+    <div class="step"><div class="step-number">STEP 02</div><h3>Build consistency</h3><div class="target">50–60 g / day</div><span class="pill">Next stage</span>
+      <ul class="food"><li>Add an egg or extra curd</li><li>Include paneer in a meal</li><li>Increase dal gradually if tolerated</li></ul></div>
+    <div class="step"><div class="step-number">STEP 03</div><h3>Support muscle growth</h3><div class="target">65–75 g / day</div><span class="pill">Progress stage</span>
+      <ul class="food"><li>Eggs and dairy</li><li>Paneer or tofu</li><li>Dal, beans or soya chunks if tolerated</li><li>Chicken or fish if desired</li></ul></div>
+    <div class="step"><div class="step-number">STEP 04</div><h3>Long-term routine</h3><div class="target">80–90 g / day</div><span class="pill">Long-term target</span>
+      <ul class="food"><li>A protein source at every meal</li><li>Balanced meals and variety</li><li>Consistency over perfection</li></ul></div>
+  </div>
+  <div class="note">Don’t force yourself to reach the next stage. A doctor or dietitian can confirm the right protein and calorie targets for you. Supplements aren’t needed for this plan.</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>02. Daily Meal Plan</h2><p>Four meals a day. Mostly vegetarian, with eggs and dairy. This example is roughly Step 3 (65–75 g).</p></div>
+  <div class="grid">
+    <div class="card"><span class="time">MEAL 01 · BREAKFAST</span><ul class="food"><li>2 whole eggs</li><li>250 ml milk</li><li>40 g oats</li><li>1 banana</li></ul><p class="protein">Approx. 23–25 g protein</p></div>
+    <div class="card"><span class="time">MEAL 02 · LUNCH</span><ul class="food"><li>1–1.5 cups cooked rice</li><li>1 bowl dal (about 150 g cooked)</li><li>1 serving cooked vegetables</li><li>1 small bowl curd</li></ul><p class="protein">Approx. 17–20 g protein</p></div>
+    <div class="card"><span class="time">MEAL 03 · EVENING SNACK</span><ul class="food"><li>1 banana or seasonal fruit</li><li>250 ml milk OR a bowl of curd</li><li>A small handful of nuts if tolerated</li></ul><p class="protein">Approx. 8–10 g protein</p></div>
+    <div class="card"><span class="time">MEAL 04 · DINNER</span><ul class="food"><li>2 rotis</li><li>Paneer (about 75 g) OR 2 eggs</li><li>1 serving cooked vegetables</li><li>Rice if you need extra energy</li></ul><p class="protein">Approx. 16–20 g protein</p></div>
+  </div>
+  <div class="note">Values are estimates, not a prescription. For calories, an earlier estimate was about 2,100–2,200 kcal/day, but treat it as a starting point and confirm it with a dietitian. Adjust gradually using familiar foods.</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>03. Protein Counter</h2><p>Tap + for each serving you eat today. Amounts are approximate.</p></div>
+  <div class="card">
+    <div class="form"><div><label for="stage">Today’s stage target</label>
+      <select id="stage"><option value="45">Step 1 · 40–45 g</option><option value="60">Step 2 · 50–60 g</option><option value="75">Step 3 · 65–75 g</option><option value="90">Step 4 · 80–90 g</option></select></div></div>
+    <p id="pTotal"><strong>0 g</strong> of 45 g</p>
+    <div class="bar"><div id="pBar"></div></div>
+    <div id="pList"></div>
+    <button id="pReset" class="sec" type="button" style="margin-top:12px">Reset today</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>04. Weekly Home Workout</h2><p>Beginner · No equipment · Three non-consecutive days</p></div>
+  <div class="grid">
+    <div class="card"><span class="time">MONDAY · WORKOUT A</span><h3>Full body basics</h3>
+      <div class="exercise"><span>Wall or incline push-ups</span><span>2 × 8–10</span></div><div class="exercise"><span>Bodyweight squats</span><span>2 × 10</span></div><div class="exercise"><span>Glute bridges</span><span>2 × 12</span></div><div class="exercise"><span>Bird dogs</span><span>2 × 8 / side</span></div><div class="exercise"><span>Plank</span><span>2 × 15–20 sec</span></div></div>
+    <div class="card"><span class="time">WEDNESDAY · WORKOUT B</span><h3>Strength and stability</h3>
+      <div class="exercise"><span>Reverse lunges</span><span>2 × 8 / side</span></div><div class="exercise"><span>Incline push-ups</span><span>2 × 8–10</span></div><div class="exercise"><span>Glute bridges</span><span>2 × 12</span></div><div class="exercise"><span>Superman</span><span>2 × 8</span></div><div class="exercise"><span>Dead bug</span><span>2 × 8 / side</span></div></div>
+    <div class="card"><span class="time">FRIDAY · WORKOUT A</span><h3>Repeat and improve</h3><p>Repeat Monday’s workout. Add reps only when the current level feels comfortable.</p></div>
+    <div class="card"><span class="time">RECOVERY DAYS</span><h3>Tue · Thu · Weekend</h3>
+      <ul class="food"><li>Rest, or gentle walking</li><li>Light mobility exercises</li><li>Prioritise sleep</li></ul><p>Don’t train through pain, dizziness or unusual fatigue.</p></div>
+  </div>
+  <div class="note">Start only when medically cleared. Keep the first sessions easy, rest between sets and focus on form.</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>05. Sleep & Recovery</h2></div>
+  <div class="card"><ul class="food"><li>Aim for 7–9 hours and keep a consistent wake-up time.</li><li>Move bedtime earlier by 15–30 minutes every few days.</li><li>Avoid caffeine in the last 8 hours before bed.</li><li>Reduce phone use 30–60 minutes before sleeping.</li></ul></div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>06. Daily Habit Tracker</h2><p>Saved per day. Small consistent actions matter more than perfection.</p></div>
+  <div class="card checklist" id="habits">
+    <label><input type="checkbox"> Had breakfast</label>
+    <label><input type="checkbox"> Had lunch</label>
+    <label><input type="checkbox"> Had evening snack</label>
+    <label><input type="checkbox"> Had dinner</label>
+    <label><input type="checkbox"> Completed planned workout or recovery</label>
+    <label><input type="checkbox"> Drank water regularly</label>
+    <label><input type="checkbox"> Made time for 7–9 hours of sleep</label>
+    <p id="hSum">0 of 7 completed</p><div class="bar"><div id="hBar"></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>07. Weight Progress</h2><p>Record your weight under similar conditions, ideally in the morning.</p></div>
+  <div class="card">
+    <div class="form">
+      <div><label for="wDate">Date</label><input type="date" id="wDate"></div>
+      <div><label for="wVal">Weight (kg)</label><input type="number" id="wVal" min="20" max="200" step="0.1" inputmode="decimal" placeholder="e.g. 50.2"></div>
+      <button id="wAdd" type="button">Save weight</button>
+    </div>
+    <p class="msg" id="wMsg" role="alert"></p>
+    <p id="wSum"></p><p id="wAvg"></p>
+    <div class="bar"><div id="wBar"></div></div>
+    <div id="history"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>08. 30-Day Consistency Challenge</h2><p>Tick each day you complete your main habits.</p></div>
+  <div class="card"><div class="days" id="days"></div><p id="cSum">0 of 30 days completed</p>
+    <button id="cReset" class="sec" type="button">Restart challenge</button></div>
+</section>
+
+<footer>MYFIT JOURNEY · Consistency over perfection</footer>
 </div>
 
 <script>
-document.getElementById("today").textContent =
-  new Intl.DateTimeFormat("en-IN", {
-    day:"numeric", month:"short", year:"numeric"
-  }).format(new Date());
+(function () {
+  "use strict";
+  var START = 50, TARGET = 65, H = 1.73;
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k, d) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var today = todayStr();
 
-const habitChecks = [...document.querySelectorAll("#habits input")];
+  /* Protein counter */
+  var FOODS = [["Egg (1)", 6], ["Milk, 250 ml", 8], ["Curd, 1 bowl", 7], ["Dal, 150 g cooked", 8], ["Paneer, 75 g", 13],
+    ["Soya chunks, 35 g dry", 18], ["Oats, 40 g", 5], ["Roti (1)", 3], ["Roasted chana, 30 g", 6], ["Peanuts, small handful", 7]];
+  var pLog = store.get("proteinLog", {});
+  var stage = store.get("proteinStage", 45);
+  $("stage").value = String(stage);
 
-function updateHabits() {
-  const count = habitChecks.filter(c => c.checked).length;
-  document.getElementById("habitCount").textContent = `${count}/6`;
-  document.getElementById("habitBar").style.width =
-    `${count / 6 * 100}%`;
-}
-habitChecks.forEach(c => c.addEventListener("change", updateHabits));
+  function pCounts() { return pLog[today] || (pLog[today] = {}); }
+  function renderProtein() {
+    var c = pCounts(), box = $("pList"), total = 0;
+    box.innerHTML = "";
+    FOODS.forEach(function (f, i) {
+      var n = c[i] || 0; total += n * f[1];
+      var row = document.createElement("div"); row.className = "row";
+      var name = document.createElement("span"); name.textContent = f[0] + " · " + f[1] + " g";
+      var cnt = document.createElement("div"); cnt.className = "cnt";
+      var minus = document.createElement("button"); minus.textContent = "−"; minus.className = "sm sec"; minus.type = "button";
+      var num = document.createElement("b"); num.textContent = n;
+      var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "sm"; plus.type = "button";
+      minus.addEventListener("click", function () { if ((c[i] || 0) > 0) { c[i]--; saveP(); } });
+      plus.addEventListener("click", function () { c[i] = (c[i] || 0) + 1; saveP(); });
+      cnt.append(minus, num, plus); row.append(name, cnt); box.appendChild(row);
+    });
+    $("pTotal").innerHTML = "";
+    var s = document.createElement("strong"); s.textContent = total + " g";
+    $("pTotal").append(s, " of " + stage + " g");
+    $("pBar").style.width = Math.min(100, total / stage * 100) + "%";
+  }
+  function saveP() { store.set("proteinLog", pLog); renderProtein(); }
+  $("stage").addEventListener("change", function () { stage = Number(this.value); store.set("proteinStage", stage); renderProtein(); });
+  $("pReset").addEventListener("click", function () { delete pLog[today]; saveP(); });
 
-document.getElementById("resetHabits").addEventListener("click", () => {
-  habitChecks.forEach(c => c.checked = false);
-  updateHabits();
-});
+  /* Habits */
+  var checks = Array.prototype.slice.call(document.querySelectorAll("#habits input"));
+  var hLog = store.get("habitLog", {});
+  function updHabits() {
+    var n = checks.filter(function (c) { return c.checked; }).length;
+    $("hSum").textContent = n + " of " + checks.length + " completed";
+    $("hBar").style.width = (n / checks.length * 100) + "%";
+  }
+  checks.forEach(function (c, i) {
+    c.checked = !!(hLog[today] && hLog[today][i]);
+    c.addEventListener("change", function () {
+      hLog[today] = checks.map(function (x) { return x.checked; });
+      store.set("habitLog", hLog); updHabits();
+    });
+  });
+  updHabits();
 
-let weights = JSON.parse(localStorage.getItem("myfitWeights") || "[]");
+  /* Weight */
+  var weights = store.get("myfit-weights2", []);
+  function renderWeights() {
+    var box = $("history"); box.innerHTML = "";
+    if (!weights.length) { box.textContent = "No weight entries yet."; }
+    weights.slice().reverse().forEach(function (e) {
+      var row = document.createElement("div"); row.className = "row";
+      var d = document.createElement("span"); d.textContent = e.date;
+      var w = document.createElement("strong"); w.textContent = e.weight.toFixed(1) + " kg";
+      var del = document.createElement("button"); del.textContent = "Delete"; del.className = "del"; del.type = "button";
+      del.addEventListener("click", function () { weights = weights.filter(function (x) { return x !== e; }); saveW(); });
+      row.append(d, w, del); box.appendChild(row);
+    });
+    var latest = weights.length ? weights[weights.length - 1].weight : START;
+    var left = Math.max(0, TARGET - latest);
+    $("wSum").textContent = "Latest: " + latest.toFixed(1) + " kg | Gained: " + (latest - START).toFixed(1) + " kg | Remaining: " + left.toFixed(1) + " kg";
+    $("wBar").style.width = Math.max(0, Math.min(100, (latest - START) / (TARGET - START) * 100)) + "%";
+    $("sCur").textContent = latest.toFixed(1) + " kg";
+    $("sBmi").textContent = (latest / (H * H)).toFixed(1);
+    var r = weights.slice(-3);
+    $("wAvg").textContent = r.length ? "Average of last " + r.length + " entries: " +
+      (r.reduce(function (s, e) { return s + e.weight; }, 0) / r.length).toFixed(1) + " kg" : "";
+  }
+  function saveW() { store.set("myfit-weights2", weights); renderWeights(); }
+  $("wDate").value = today;
+  function addWeight() {
+    var date = $("wDate").value, v = Number($("wVal").value);
+    if (!date || !isFinite(v) || v < 20 || v > 200) { $("wMsg").textContent = "Enter a valid date and a weight between 20 and 200 kg."; return; }
+    $("wMsg").textContent = "";
+    weights = weights.filter(function (e) { return e.date !== date; });
+    weights.push({ date: date, weight: v });
+    weights.sort(function (a, b) { return a.date.localeCompare(b.date); });
+    $("wVal").value = ""; saveW();
+  }
+  $("wAdd").addEventListener("click", addWeight);
+  $("wVal").addEventListener("keydown", function (e) { if (e.key === "Enter") addWeight(); });
 
-function renderWeights() {
-  const container = document.getElementById("weightRecords");
-  container.replaceChildren();
-
-  weights.forEach((item, index) => {
-    const row = document.createElement("div");
-    row.className = "weight-row";
-
-    const date = document.createElement("span");
-    date.textContent = item.date;
-
-    const value = document.createElement("strong");
-    value.textContent = `${item.weight.toFixed(1)} kg`;
-
-    row.append(date, value);
-    container.appendChild(row);
+  /* 30-day challenge */
+  var cDays = store.get("challengeDays", []);
+  function renderC() {
+    var box = $("days"); box.innerHTML = "";
+    for (var i = 0; i < 30; i++) (function (i) {
+      var l = document.createElement("label"), cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = !!cDays[i];
+      cb.addEventListener("change", function () { cDays[i] = cb.checked; store.set("challengeDays", cDays); updC(); });
+      l.append(cb, document.createTextNode("Day " + (i + 1))); box.appendChild(l);
+    })(i);
+    updC();
+  }
+  function updC() { var n = 0; for (var i = 0; i < 30; i++) if (cDays[i]) n++; $("cSum").textContent = n + " of 30 days completed"; }
+  var armed = false;
+  $("cReset").addEventListener("click", function () {
+    var b = this;
+    if (!armed) { armed = true; b.textContent = "Tap again to confirm"; setTimeout(function () { armed = false; b.textContent = "Restart challenge"; }, 4000); return; }
+    armed = false; b.textContent = "Restart challenge"; cDays = []; store.set("challengeDays", cDays); renderC();
   });
 
-  const latest = weights.length ? weights[weights.length - 1].weight : 50;
-  const progress = Math.max(0, Math.min(100, ((latest - 50) / 15) * 100));
-  const remaining = 65 - latest;
-
-  document.getElementById("weightSummary").innerHTML = `
-    <div class="stat-label">Latest recorded weight</div>
-    <strong>${latest.toFixed(1)} kg</strong>
-    <div class="progress"><div style="width:${progress}%"></div></div>
-    <p>${remaining > 0 ? remaining.toFixed(1) + " kg remaining" : "Goal reached!"}</p>
-  `;
-}
-
-document.getElementById("weightDate").value =
-  new Date().toISOString().slice(0,10);
-
-document.getElementById("saveWeight").addEventListener("click", () => {
-  const date = document.getElementById("weightDate").value;
-  const weight = Number(document.getElementById("weightInput").value);
-
-  if (!date || !Number.isFinite(weight) || weight < 1 || weight > 300) {
-    alert("Please enter a valid date and weight.");
-    return;
-  }
-
-  weights.push({date, weight});
-  weights.sort((a,b) => a.date.localeCompare(b.date));
-  localStorage.setItem("myfitWeights", JSON.stringify(weights));
-  document.getElementById("weightInput").value = "";
-  renderWeights();
-});
-
-renderWeights();
-updateHabits();
+  renderProtein(); renderWeights(); renderC();
+})();
 </script>
 </body>
 </html>
