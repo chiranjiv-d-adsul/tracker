@@ -3,325 +3,548 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Healthy Weight Gain Diet Plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Fitness Journey</title>
 <style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --ink: #182230;
+  --muted: #788394;
+  --line: #e9edf2;
+  --primary: #6558e8;
+  --green: #159b72;
+  --soft-purple: #efedff;
+  --soft-green: #e9f7f1;
+  --soft-orange: #fff3e6;
+  --shadow: 0 5px 22px rgba(30,40,70,.045);
+}
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6fa;
-  color: #202b3c;
-  line-height: 1.5;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
-header {
-  background: #18304b;
-  color: white;
-  padding: 28px 18px;
+button, input { font: inherit; }
+.app { max-width: 1180px; margin: auto; padding: 28px 22px; }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 26px;
 }
-header p { color: #d3dfed; }
-main { max-width: 900px; margin: auto; padding: 18px; }
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 13px;
-  margin-bottom: 17px;
-  border: 1px solid #e5eaf0;
+.brand { display:flex; align-items:center; gap:12px; }
+.logo {
+  width: 43px; height: 43px; border-radius: 13px;
+  display:grid; place-items:center;
+  color:white; background:var(--primary); font-weight:800;
 }
-h2 { margin-top: 0; font-size: 20px; }
-h3 { margin-bottom: 5px; }
+.brand h2 { margin:0; font-size:18px; }
+.brand p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+.date-label { color:var(--muted); font-size:13px; }
+.hero {
+  background: linear-gradient(120deg,#28204f,#5144a8 65%,#7768e8);
+  color:white;
+  border-radius:22px;
+  padding:30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+  margin-bottom:22px;
+  overflow:hidden;
+}
+.hero h1 { font-size:30px; margin:0 0 9px; }
+.hero p { color:#dedaff; margin:0; max-width:500px; line-height:1.6; }
+.hero-pill {
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:15px;
+  padding:16px 22px;
+  min-width:150px;
+}
+.hero-pill strong { display:block; font-size:27px; }
+.hero-pill span { font-size:12px; color:#e2ddff; }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 12px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:22px;
 }
-.stat {
-  background: #edf4ff;
-  padding: 15px;
-  border-radius: 9px;
+.card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  min-width:0;
 }
-.stat strong { display: block; font-size: 23px; }
-.muted { color: #697586; font-size: 13px; }
+.stat-label { color:var(--muted); font-size:13px; }
+.stat-value { font-size:27px; font-weight:750; margin:8px 0 4px; }
+.stat-note { color:var(--muted); font-size:12px; }
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);
+  gap:18px;
+  align-items:start;
+}
+.section-title {
+  display:flex; justify-content:space-between;
+  align-items:center; gap:12px; margin-bottom:16px;
+}
+.section-title h2 { font-size:18px; margin:0; }
+.section-title span { font-size:12px; color:var(--muted); }
 .meal {
-  border-bottom: 1px solid #e8edf2;
-  padding: 13px 0;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:12px;
 }
-.meal:last-child { border: 0; }
-.tag {
-  display: inline-block;
-  background: #e9f4ee;
-  color: #16734c;
-  padding: 4px 9px;
-  border-radius: 20px;
-  font-size: 12px;
+.meal-head {
+  display:flex; justify-content:space-between;
+  align-items:center; gap:10px;
 }
-.warning {
-  background: #fff5e8;
-  border-left: 4px solid #d68a27;
-  padding: 14px;
-  border-radius: 6px;
+.meal-name { font-weight:700; }
+.meal-time { font-size:12px; color:var(--muted); margin-top:3px; }
+.protein {
+  color:var(--green);
+  background:var(--soft-green);
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
 }
-label { display: block; margin: 10px 0; }
-input, select {
-  padding: 10px;
-  border: 1px solid #ccd4df;
-  border-radius: 7px;
-  max-width: 100%;
+.meal ul { padding-left:19px; color:#566274; font-size:13px; line-height:1.9; margin-bottom:0; }
+.progress {
+  height:9px; background:#edf0f5;
+  border-radius:20px; overflow:hidden; margin:12px 0;
+}
+.progress > div {
+  height:100%; width:0%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .25s;
+}
+.target-box {
+  background:var(--soft-purple);
+  border-radius:13px;
+  padding:15px;
+  margin:15px 0;
+}
+.target-box strong { color:var(--primary); font-size:24px; }
+.target-box p { color:#655e8b; font-size:12px; margin:4px 0 0; }
+.check {
+  display:flex; align-items:center; gap:10px;
+  padding:12px 0; border-bottom:1px solid var(--line);
+  font-size:13px; cursor:pointer;
+}
+.check:last-child { border:0; }
+.check input { accent-color:var(--primary); width:17px; height:17px; }
+.muted { color:var(--muted); font-size:12px; line-height:1.6; }
+input[type="number"], input[type="date"] {
+  width:100%; padding:11px;
+  border:1px solid var(--line); border-radius:9px;
+  outline:none; background:white; margin:6px 0 12px;
 }
 button {
-  background: #236bd1;
-  color: white;
-  border: 0;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 5px 4px 5px 0;
+  border:0; border-radius:9px;
+  padding:11px 15px; cursor:pointer;
+  background:var(--primary); color:white;
+  font-weight:600; font-size:13px;
 }
-button.secondary { background: #536579; }
-table { width: 100%; border-collapse: collapse; }
-td, th {
-  text-align: left;
-  padding: 10px 7px;
-  border-bottom: 1px solid #e8edf2;
+button.secondary { background:#eef0f5; color:#475467; }
+.weight-list { margin-top:14px; }
+.weight-row {
+  display:flex; justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:10px 0; font-size:13px;
 }
-@media(max-width:550px) {
-  main { padding: 11px; }
-  .card { padding: 15px; }
+.day-grid {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:8px;
+}
+.day {
+  background:#f0efff; color:var(--primary);
+  padding:12px 4px; border-radius:9px;
+  text-align:center; font-size:12px;
+}
+.day strong { display:block; margin-top:5px; font-size:11px; }
+.tag {
+  display:inline-block; padding:5px 9px;
+  border-radius:20px; background:#f1f3f7;
+  color:#596477; font-size:11px;
+}
+.two-col {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.footer { text-align:center; padding:25px 0; color:var(--muted); font-size:12px; }
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .layout { grid-template-columns:1fr; }
+}
+@media(max-width:520px) {
+  .app { padding:17px 12px; }
+  .hero { padding:22px; flex-direction:column; align-items:flex-start; }
+  .hero h1 { font-size:24px; }
+  .hero-pill { width:100%; }
+  .grid { gap:9px; }
+  .card { padding:15px; }
+  .stat-value { font-size:22px; }
+  .day-grid { grid-template-columns:repeat(4,1fr); }
 }
 </style>
 </head>
 <body>
+<div class="app">
 
-<header>
-  <h1>My Healthy Weight Gain Journey</h1>
-  <p>Nutrition first. Digestive health first. Strength for life.</p>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h2>MyFit Journey</h2>
+      <p>Consistency over perfection</p>
+    </div>
+  </div>
+  <div class="date-label" id="today"></div>
 </header>
 
-<main>
-
-<section class="card">
-  <h2>My Profile</h2>
-  <div class="grid">
-    <div class="stat">Age<strong>23</strong></div>
-    <div class="stat">Height<strong>173 cm</strong></div>
-    <div class="stat">Current weight<strong>50 kg</strong></div>
-    <div class="stat">Long-term goal<strong>65 kg</strong></div>
+<section class="hero">
+  <div>
+    <span class="tag">MY PERSONAL FITNESS PLAN</span>
+    <h1>Build strength.<br>Gain healthy weight.</h1>
+    <p>A simple, sustainable routine to help me become stronger, healthier and fitter for life.</p>
   </div>
-  <p class="muted">
-    BMI approximately 16.7. Arrange a medical assessment for your low
-    weight and long-standing bowel symptoms before beginning an
-    aggressive weight-gain programme.
-  </p>
-</section>
-
-<section class="card">
-  <h2>Important: Current Nutrition Approach</h2>
-  <div class="warning">
-    Your long-standing difficulty passing stool, including occasions
-    requiring manual removal, needs prompt medical assessment.
-    This meal plan is not a treatment for constipation or an
-    evacuation disorder.
-  </div>
-  <ul>
-    <li>Eat regular, manageable meals.</li>
-    <li>Do not force large meals or protein portions.</li>
-    <li>Do not suddenly increase fibre.</li>
-    <li>Do not start protein powders, mass gainers or laxatives
-        without medical guidance.</li>
-    <li>Adjust foods that clearly worsen your symptoms.</li>
-  </ul>
-</section>
-
-<section class="card">
-  <h2>Four-Meal Daily Structure</h2>
-
-  <div class="meal">
-    <span class="tag">Meal 1</span>
-    <h3>Breakfast – 8:00 AM</h3>
-    <ul>
-      <li>2 eggs, boiled or cooked with little oil</li>
-      <li>250 ml milk, if tolerated</li>
-      <li>Small serving of oats or toast</li>
-      <li>1 banana, if tolerated</li>
-    </ul>
-    <p class="muted">
-      If milk causes bloating, don't force it. Discuss suitable
-      alternatives with your doctor.
-    </p>
-  </div>
-
-  <div class="meal">
-    <span class="tag">Meal 2</span>
-    <h3>Lunch – 1:00 PM</h3>
-    <ul>
-      <li>Rice – comfortable portion</li>
-      <li>Well-cooked dal – small serving initially</li>
-      <li>Cooked vegetables that you tolerate</li>
-      <li>Paneer – moderate serving, if tolerated</li>
-    </ul>
-  </div>
-
-  <div class="meal">
-    <span class="tag">Meal 3</span>
-    <h3>Evening Snack – 4:30 PM</h3>
-    <ul>
-      <li>Curd – small serving, if tolerated</li>
-      <li>Banana or another tolerated fruit</li>
-      <li>Toast or another simple snack if hungry</li>
-    </ul>
-  </div>
-
-  <div class="meal">
-    <span class="tag">Meal 4</span>
-    <h3>Dinner – 8:00 PM</h3>
-    <ul>
-      <li>2 rotis or rice, as comfortable</li>
-      <li>Cooked vegetables</li>
-      <li>Paneer or another tolerated protein source</li>
-      <li>Optional chicken or fish when available</li>
-    </ul>
+  <div class="hero-pill">
+    <strong>65 kg</strong>
+    <span>My long-term weight goal</span>
   </div>
 </section>
 
-<section class="card">
-  <h2>Food Substitution Guide</h2>
-  <table>
-    <tr><th>Food</th><th>Alternative</th></tr>
-    <tr><td>Eggs</td><td>Paneer, if tolerated</td></tr>
-    <tr><td>Milk</td><td>Lactose-free milk, if appropriate</td></tr>
-    <tr><td>Paneer</td><td>Eggs, chicken or fish</td></tr>
-    <tr><td>Dal</td><td>Other tolerated protein sources</td></tr>
-    <tr><td>Rice</td><td>Roti or other preferred grain</td></tr>
-  </table>
-  <p class="muted">
-    Soya, chana, beans and large portions of dal may increase gas
-    in some people. Don't suddenly add them in large quantities.
-  </p>
-</section>
-
-<section class="card">
-  <h2>My Protein Journey</h2>
-  <p>
-    We previously discussed gradually increasing protein from
-    approximately 40 g towards 80–90 g.
-  </p>
-  <p class="warning">
-    Do not follow a fixed protein-increase schedule yet.
-    Your doctor should first assess the bowel evacuation problem
-    and help establish an appropriate nutrition target.
-  </p>
-  <p class="muted">
-    Your eventual protein needs will depend on your health,
-    training and weight-gain progress.
-  </p>
-</section>
-
-<section class="card">
-  <h2>Daily Health Checklist</h2>
-  <div id="habits">
-    <label><input type="checkbox"> Ate breakfast</label>
-    <label><input type="checkbox"> Ate lunch</label>
-    <label><input type="checkbox"> Had an evening snack</label>
-    <label><input type="checkbox"> Ate dinner</label>
-    <label><input type="checkbox"> Drank water regularly</label>
-    <label><input type="checkbox"> Took a gentle walk</label>
-    <label><input type="checkbox"> Avoided excessive straining</label>
-    <label><input type="checkbox"> Followed my sleep routine</label>
+<section class="grid">
+  <div class="card">
+    <div class="stat-label">Current weight</div>
+    <div class="stat-value">50 kg</div>
+    <div class="stat-note">Starting point</div>
   </div>
-  <p id="progress">0 of 8 completed</p>
-  <button class="secondary" onclick="resetHabits()">Reset checklist</button>
+  <div class="card">
+    <div class="stat-label">Height</div>
+    <div class="stat-value">173 cm</div>
+    <div class="stat-note">Age: 23 years</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Weight goal</div>
+    <div class="stat-value">65 kg</div>
+    <div class="stat-note">15 kg difference</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Daily meals</div>
+    <div class="stat-value">4</div>
+    <div class="stat-note">Breakfast to dinner</div>
+  </div>
 </section>
 
-<section class="card">
-  <h2>My Weight Tracker</h2>
-  <p class="muted">
-    Record morning weight only if tracking is comfortable.
-    Don't make calorie increases based on one day's reading.
-  </p>
-  <label>Date<br><input type="date" id="date"></label>
-  <label>Weight (kg)<br><input type="number" id="weight"
-    min="1" max="300" step="0.1" placeholder="50.0"></label>
-  <button onclick="addWeight()">Save weight</button>
+<div class="layout">
+  <div>
+    <section class="card">
+      <div class="section-title">
+        <h2>Today's meal plan</h2>
+        <span>4 meals</span>
+      </div>
 
-  <table>
-    <thead><tr><th>Date</th><th>Weight</th></tr></thead>
-    <tbody id="records"></tbody>
-  </table>
-</section>
+      <div class="meal">
+        <div class="meal-head">
+          <div>
+            <div class="meal-name">01 · Breakfast</div>
+            <div class="meal-time">8:00 AM</div>
+          </div>
+          <span class="protein">~20 g protein</span>
+        </div>
+        <ul>
+          <li>2 whole eggs</li>
+          <li>250 ml milk</li>
+          <li>Small serving of oats or toast</li>
+        </ul>
+      </div>
 
-<section class="card">
-  <h2>My Priorities</h2>
-  <ol>
-    <li>Arrange a gastroenterologist appointment promptly.</li>
-    <li>Get your long-standing bowel symptoms assessed.</li>
-    <li>Eat regular, balanced meals without forcing portions.</li>
-    <li>Improve sleep gradually towards 7–9 hours.</li>
-    <li>Start an appropriate strength-training programme
-        after your health assessment.</li>
-    <li>Work towards 65 kg gradually, with medical guidance.</li>
-  </ol>
-</section>
+      <div class="meal">
+        <div class="meal-head">
+          <div>
+            <div class="meal-name">02 · Lunch</div>
+            <div class="meal-time">1:00 PM</div>
+          </div>
+          <span class="protein">~14 g protein</span>
+        </div>
+        <ul>
+          <li>Rice – comfortable portion</li>
+          <li>150 g cooked dal</li>
+          <li>Cooked vegetables</li>
+        </ul>
+      </div>
 
-</main>
+      <div class="meal">
+        <div class="meal-head">
+          <div>
+            <div class="meal-name">03 · Evening snack</div>
+            <div class="meal-time">4:30 PM</div>
+          </div>
+          <span class="protein">~1–7 g protein</span>
+        </div>
+        <ul>
+          <li>Banana or another tolerated fruit</li>
+          <li>Optional small serving of curd</li>
+        </ul>
+      </div>
+
+      <div class="meal">
+        <div class="meal-head">
+          <div>
+            <div class="meal-name">04 · Dinner</div>
+            <div class="meal-time">8:00 PM</div>
+          </div>
+          <span class="protein">~8 g protein</span>
+        </div>
+        <ul>
+          <li>2 rotis</li>
+          <li>Cooked vegetables</li>
+          <li>Optional additional protein source as tolerated</li>
+        </ul>
+      </div>
+
+      <p class="muted">
+        Approximate protein values. Actual intake depends on portion sizes
+        and ingredients. This is a starting meal structure, not a complete
+        calorie prescription.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>My protein progression</h2>
+        <span>Gradual approach</span>
+      </div>
+      <div class="target-box">
+        <div class="stat-label">Initial target discussed</div>
+        <strong>40–45 g / day</strong>
+        <p>Build consistency before increasing.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head">
+          <strong>Stage 1 · Getting started</strong>
+          <span class="protein">40–45 g</span>
+        </div>
+        <p class="muted">Establish regular meals and comfortable portions.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head">
+          <strong>Stage 2 · Building up</strong>
+          <span class="protein">50–65 g</span>
+        </div>
+        <p class="muted">Increase gradually when ready and medically appropriate.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head">
+          <strong>Stage 3 · Strength building</strong>
+          <span class="protein">70–80 g</span>
+        </div>
+        <p class="muted">A future target to discuss based on health and training.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head">
+          <strong>Long-term option</strong>
+          <span class="protein">80–90 g</span>
+        </div>
+        <p class="muted">Potential target for consistent strength training.</p>
+      </div>
+      <p class="muted">
+        These are stages, not a compulsory weekly schedule. Don't increase
+        automatically or force protein intake.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Weekly workout routine</h2>
+        <span>Beginner · Home</span>
+      </div>
+      <div class="meal">
+        <strong>Monday · Full Body A</strong>
+        <p class="muted">Wall/knee push-ups · Squats · Glute bridges · Bird dogs · Plank</p>
+      </div>
+      <div class="meal">
+        <strong>Tuesday · Recovery</strong>
+        <p class="muted">Easy walking or rest</p>
+      </div>
+      <div class="meal">
+        <strong>Wednesday · Full Body B</strong>
+        <p class="muted">Reverse lunges · Incline push-ups · Glute bridges · Superman · Dead bug</p>
+      </div>
+      <div class="meal">
+        <strong>Thursday · Recovery</strong>
+        <p class="muted">Rest and light movement</p>
+      </div>
+      <div class="meal">
+        <strong>Friday · Full Body A</strong>
+        <p class="muted">Repeat Monday's workout</p>
+      </div>
+      <div class="meal">
+        <strong>Saturday & Sunday</strong>
+        <p class="muted">Walking, mobility and recovery</p>
+      </div>
+      <p class="muted">
+        Begin gently and progress only when comfortable. Have a clinician
+        advise you on exercise intensity given your current low weight.
+      </p>
+    </section>
+  </div>
+
+  <aside>
+    <section class="card">
+      <div class="section-title">
+        <h2>Daily habits</h2>
+        <span id="habitCount">0/6</span>
+      </div>
+      <div class="progress"><div id="habitBar"></div></div>
+      <div id="habits">
+        <label class="check"><input type="checkbox"> Breakfast completed</label>
+        <label class="check"><input type="checkbox"> Lunch completed</label>
+        <label class="check"><input type="checkbox"> Evening snack completed</label>
+        <label class="check"><input type="checkbox"> Dinner completed</label>
+        <label class="check"><input type="checkbox"> Movement or workout</label>
+        <label class="check"><input type="checkbox"> Sleep routine followed</label>
+      </div>
+      <button class="secondary" id="resetHabits">Reset checklist</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Weight tracker</h2></div>
+      <label class="muted" for="weightDate">Date</label>
+      <input type="date" id="weightDate">
+      <label class="muted" for="weightInput">Weight in kg</label>
+      <input type="number" id="weightInput" min="1" max="300" step="0.1" placeholder="e.g. 50.2">
+      <button id="saveWeight">Save weight</button>
+      <div id="weightSummary" class="target-box">
+        <div class="stat-label">Progress towards goal</div>
+        <strong>50 → 65 kg</strong>
+        <p>15 kg long-term difference</p>
+      </div>
+      <div id="weightRecords" class="weight-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>My profile</h2></div>
+      <div class="meal">
+        <div class="stat-label">Diet preference</div>
+        <strong>Mostly vegetarian</strong>
+      </div>
+      <div class="meal">
+        <div class="stat-label">Eggs & dairy</div>
+        <strong>Included</strong>
+      </div>
+      <div class="meal">
+        <div class="stat-label">Non-veg</div>
+        <strong>Optional when available</strong>
+      </div>
+      <div class="meal">
+        <div class="stat-label">Training location</div>
+        <strong>Home · Beginner</strong>
+      </div>
+      <div class="meal">
+        <div class="stat-label">Equipment</div>
+        <strong>No equipment</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>My daily reminders</h2></div>
+      <p class="muted">• Eat regular meals.</p>
+      <p class="muted">• Drink water throughout the day.</p>
+      <p class="muted">• Get 7–9 hours of sleep.</p>
+      <p class="muted">• Focus on consistency, not perfection.</p>
+    </section>
+  </aside>
+</div>
+
+<footer class="footer">
+  MYFIT JOURNEY · Small steps. Strong habits. Lifelong fitness.
+</footer>
+</div>
 
 <script>
-const checks = document.querySelectorAll('#habits input');
+document.getElementById("today").textContent =
+  new Intl.DateTimeFormat("en-IN", {
+    day:"numeric", month:"short", year:"numeric"
+  }).format(new Date());
 
-function updateProgress() {
-  const count = [...checks].filter(c => c.checked).length;
-  document.getElementById('progress').textContent =
-    `${count} of 8 completed`;
+const habitChecks = [...document.querySelectorAll("#habits input")];
+
+function updateHabits() {
+  const count = habitChecks.filter(c => c.checked).length;
+  document.getElementById("habitCount").textContent = `${count}/6`;
+  document.getElementById("habitBar").style.width =
+    `${count / 6 * 100}%`;
 }
+habitChecks.forEach(c => c.addEventListener("change", updateHabits));
 
-checks.forEach(c => c.addEventListener('change', updateProgress));
+document.getElementById("resetHabits").addEventListener("click", () => {
+  habitChecks.forEach(c => c.checked = false);
+  updateHabits();
+});
 
-function resetHabits() {
-  checks.forEach(c => c.checked = false);
-  updateProgress();
-}
+let weights = JSON.parse(localStorage.getItem("myfitWeights") || "[]");
 
-let records = JSON.parse(
-  localStorage.getItem('dietWeightRecords') || '[]'
-);
+function renderWeights() {
+  const container = document.getElementById("weightRecords");
+  container.replaceChildren();
 
-function renderRecords() {
-  const tbody = document.getElementById('records');
-  tbody.innerHTML = '';
+  weights.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "weight-row";
 
-  records.forEach(item => {
-    const tr = document.createElement('tr');
-    const date = document.createElement('td');
-    const weight = document.createElement('td');
+    const date = document.createElement("span");
     date.textContent = item.date;
-    weight.textContent = item.weight + ' kg';
-    tr.append(date, weight);
-    tbody.appendChild(tr);
+
+    const value = document.createElement("strong");
+    value.textContent = `${item.weight.toFixed(1)} kg`;
+
+    row.append(date, value);
+    container.appendChild(row);
   });
+
+  const latest = weights.length ? weights[weights.length - 1].weight : 50;
+  const progress = Math.max(0, Math.min(100, ((latest - 50) / 15) * 100));
+  const remaining = 65 - latest;
+
+  document.getElementById("weightSummary").innerHTML = `
+    <div class="stat-label">Latest recorded weight</div>
+    <strong>${latest.toFixed(1)} kg</strong>
+    <div class="progress"><div style="width:${progress}%"></div></div>
+    <p>${remaining > 0 ? remaining.toFixed(1) + " kg remaining" : "Goal reached!"}</p>
+  `;
 }
 
-function addWeight() {
-  const date = document.getElementById('date').value;
-  const weight = Number(document.getElementById('weight').value);
+document.getElementById("weightDate").value =
+  new Date().toISOString().slice(0,10);
+
+document.getElementById("saveWeight").addEventListener("click", () => {
+  const date = document.getElementById("weightDate").value;
+  const weight = Number(document.getElementById("weightInput").value);
 
   if (!date || !Number.isFinite(weight) || weight < 1 || weight > 300) {
-    alert('Please enter a valid date and weight.');
+    alert("Please enter a valid date and weight.");
     return;
   }
 
-  records.push({date, weight});
-  records.sort((a,b) => a.date.localeCompare(b.date));
-  localStorage.setItem('dietWeightRecords', JSON.stringify(records));
+  weights.push({date, weight});
+  weights.sort((a,b) => a.date.localeCompare(b.date));
+  localStorage.setItem("myfitWeights", JSON.stringify(weights));
+  document.getElementById("weightInput").value = "";
+  renderWeights();
+});
 
-  document.getElementById('weight').value = '';
-  renderRecords();
-}
-
-document.getElementById('date').value =
-  new Date().toISOString().slice(0,10);
-
-renderRecords();
-updateProgress();
+renderWeights();
+updateHabits();
 </script>
-
 </body>
 </html>
