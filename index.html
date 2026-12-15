@@ -1,372 +1,327 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Weight Gain & Fitness Tracker</title>
-<meta name="claude:search" content="A personal weight-gain and fitness tracker. It shows a daily diet plan, a home workout schedule and sleep tips, with a daily habit checklist, a weight log with weekly average and a 30-day consistency challenge. Clean card layout with light and dark themes. Similar to a habit tracker or workout planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Healthy Weight Gain Diet Plan</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--text:#182230;--muted:#667085;--primary:#2878e8;--green:#15966b;--border:#e5e9f0;--stat:#f0f5ff;--head:#14243b;--th:#f7f9fc;--track:#e9edf3;--danger:#c0392b;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141c;--card:#171f2b;--text:#e6ebf2;--muted:#9aa6b8;--primary:#5a9bff;--green:#2cc592;--border:#2a3546;--stat:#1d2736;--head:#0a1018;--th:#1d2736;--track:#2a3546;--danger:#e0574a}}
-:root[data-theme="dark"]{--bg:#0e141c;--card:#171f2b;--text:#e6ebf2;--muted:#9aa6b8;--primary:#5a9bff;--green:#2cc592;--border:#2a3546;--stat:#1d2736;--head:#0a1018;--th:#1d2736;--track:#2a3546;--danger:#e0574a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
-header{background:var(--head);color:#fff;padding:28px 20px}
-header h1{margin:0 0 8px;font-size:24px}
-header p{color:#cbd5e1;margin:0}
-main{max-width:1100px;margin:auto;padding:20px}
-section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
-h2{margin-top:0;font-size:20px}
-h3{margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{background:var(--stat);padding:16px;border-radius:10px}
-.stat strong{display:block;font-size:24px;margin-top:6px}
-.muted{color:var(--muted);font-size:13px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{border-bottom:1px solid var(--border);text-align:left;padding:11px 8px;vertical-align:top}
-th{background:var(--th)}
-input{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);max-width:100%;font:inherit}
-button{border:0;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;cursor:pointer;font:inherit}
-button.secondary{background:#475467}
-button.danger{background:var(--danger);padding:6px 12px}
-label{display:inline-flex;gap:8px;align-items:center}
-.checklist label{display:flex;padding:10px 0;border-bottom:1px solid var(--border)}
-.progress{height:12px;background:var(--track);border-radius:20px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:var(--green);width:0;transition:width .3s}
-.meal{margin-bottom:16px}
-.msg{color:var(--danger);min-height:1.4em;margin:8px 0 0}
-.form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
-.form div{display:flex;flex-direction:column;gap:4px}
-.warn{border-left:4px solid var(--danger);padding-left:12px}
-@media(max-width:600px){main{padding:12px}section{padding:15px}table{font-size:13px}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #202b3c;
+  line-height: 1.5;
+}
+header {
+  background: #18304b;
+  color: white;
+  padding: 28px 18px;
+}
+header p { color: #d3dfed; }
+main { max-width: 900px; margin: auto; padding: 18px; }
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  margin-bottom: 17px;
+  border: 1px solid #e5eaf0;
+}
+h2 { margin-top: 0; font-size: 20px; }
+h3 { margin-bottom: 5px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 12px;
+}
+.stat {
+  background: #edf4ff;
+  padding: 15px;
+  border-radius: 9px;
+}
+.stat strong { display: block; font-size: 23px; }
+.muted { color: #697586; font-size: 13px; }
+.meal {
+  border-bottom: 1px solid #e8edf2;
+  padding: 13px 0;
+}
+.meal:last-child { border: 0; }
+.tag {
+  display: inline-block;
+  background: #e9f4ee;
+  color: #16734c;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.warning {
+  background: #fff5e8;
+  border-left: 4px solid #d68a27;
+  padding: 14px;
+  border-radius: 6px;
+}
+label { display: block; margin: 10px 0; }
+input, select {
+  padding: 10px;
+  border: 1px solid #ccd4df;
+  border-radius: 7px;
+  max-width: 100%;
+}
+button {
+  background: #236bd1;
+  color: white;
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px 4px 5px 0;
+}
+button.secondary { background: #536579; }
+table { width: 100%; border-collapse: collapse; }
+td, th {
+  text-align: left;
+  padding: 10px 7px;
+  border-bottom: 1px solid #e8edf2;
+}
+@media(max-width:550px) {
+  main { padding: 11px; }
+  .card { padding: 15px; }
+}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>My Weight Gain & Fitness Journey</h1>
-  <p>A practical plan to build strength, gain healthy weight and stay consistent.</p>
+  <h1>My Healthy Weight Gain Journey</h1>
+  <p>Nutrition first. Digestive health first. Strength for life.</p>
 </header>
+
 <main>
 
-<section>
+<section class="card">
   <h2>My Profile</h2>
   <div class="grid">
-    <div class="stat">Age<strong>23 years</strong></div>
+    <div class="stat">Age<strong>23</strong></div>
     <div class="stat">Height<strong>173 cm</strong></div>
-    <div class="stat">Current weight<strong id="pCurrent">50 kg</strong></div>
-    <div class="stat">Target weight<strong>65 kg</strong></div>
-    <div class="stat">BMI<strong id="pBmi">16.7</strong><span class="muted">Below healthy range (18.5+)</span></div>
-    <div class="stat">Weight to gain<strong id="pGain">15 kg</strong></div>
+    <div class="stat">Current weight<strong>50 kg</strong></div>
+    <div class="stat">Long-term goal<strong>65 kg</strong></div>
   </div>
-  <p class="muted warn">Your weight has been around 50 kg since childhood. Because your BMI is below 18.5, get a routine medical check-up before starting an aggressive calorie surplus or intense training.</p>
+  <p class="muted">
+    BMI approximately 16.7. Arrange a medical assessment for your low
+    weight and long-standing bowel symptoms before beginning an
+    aggressive weight-gain programme.
+  </p>
 </section>
 
-<section>
-  <h2>Daily Nutrition Targets</h2>
-  <div class="grid">
-    <div class="stat">Calories<strong>2,100–2,200</strong><span class="muted">kcal/day starting estimate</span></div>
-    <div class="stat">Protein<strong>~100 g</strong><span class="muted">per day</span></div>
-    <div class="stat">Meals<strong>4</strong><span class="muted">per day</span></div>
-    <div class="stat">Weight gain<strong>0.2–0.3 kg</strong><span class="muted">per week target</span></div>
-  </div>
-  <p class="muted">These are starting estimates, not medical prescriptions. Adjust them using your weekly weight trend and appetite.</p>
-</section>
-
-<section>
-  <h2>My Daily Diet Plan</h2>
-  <div class="meal"><h3>1. Breakfast – 8:00 AM</h3>
-    <ul><li>Oats – 50 g</li><li>Whole milk – 250 ml</li><li>1 medium banana</li><li>Peanut butter – 10 g</li><li>3 eggs</li></ul>
-    <p class="muted">Approx. 725 kcal | 37 g protein</p></div>
-  <div class="meal"><h3>2. Lunch – 1:00 PM</h3>
-    <ul><li>Cooked rice – 200 g</li><li>Cooked dal – 150 g</li><li>Paneer – 50 g</li><li>Vegetables – 100 g</li><li>Oil – 1 teaspoon</li></ul>
-    <p class="muted">Approx. 660 kcal | 28 g protein</p></div>
-  <div class="meal"><h3>3. Evening Snack – 4:30 PM</h3>
-    <ul><li>Curd – 200 g</li><li>Roasted chana – 30 g</li><li>1 small banana</li></ul>
-    <p class="muted">Approx. 330 kcal | 13 g protein</p></div>
-  <div class="meal"><h3>4. Dinner – 8:00 PM</h3>
-    <ul><li>2 medium rotis – 60 g atta total</li><li>Soya chunks – 35 g dry weight</li><li>Vegetables – 150 g</li><li>Oil – 1 teaspoon</li><li>Curd – 100 g</li></ul>
-    <p class="muted">Approx. 490 kcal | 31 g protein</p></div>
-  <p><strong>Estimated total: 2,205 kcal | 109 g protein</strong></p>
-  <p class="muted">Values are approximate and vary with brands, cooking methods and portion sizes. Use food labels and measured portions to refine them.</p>
-</section>
-
-<section>
-  <h2>Food Alternatives</h2>
-  <div class="scroll"><table>
-    <tr><th>Food</th><th>Alternative</th></tr>
-    <tr><td>Paneer</td><td>Tofu, soya chunks, chicken</td></tr>
-    <tr><td>Dal</td><td>Chickpeas, rajma, sprouts</td></tr>
-    <tr><td>Milk</td><td>Curd, Greek yogurt</td></tr>
-    <tr><td>Roasted chana</td><td>Peanuts, chickpeas</td></tr>
-    <tr><td>Non-veg option</td><td>Chicken or fish instead of part of the paneer/soya portion</td></tr>
-  </table></div>
-  <p class="muted">Eggs and dairy can stay in your daily plan. Swap portions rather than adding every alternative on top of the existing plan.</p>
-</section>
-
-<section>
-  <h2>Weekly Home Workout Plan</h2>
-  <p class="muted">Three non-consecutive workout days. No gym equipment required.</p>
-  <div class="scroll"><table>
-    <tr><th>Day</th><th>Workout</th></tr>
-    <tr><td>Monday – A</td><td>Wall/knee push-ups – 3 × 8–12<br>Squats – 3 × 12<br>Glute bridges – 3 × 15<br>Bird dogs – 2 × 10 each side<br>Plank – 3 × 20 seconds</td></tr>
-    <tr><td>Tuesday</td><td>Rest or light walking</td></tr>
-    <tr><td>Wednesday – B</td><td>Reverse lunges – 3 × 8 each leg<br>Incline push-ups – 3 × 10<br>Single-leg glute bridges – 2 × 8 each leg<br>Superman – 2 × 10<br>Dead bug – 2 × 10 each side</td></tr>
-    <tr><td>Thursday</td><td>Rest</td></tr>
-    <tr><td>Friday – A</td><td>Repeat Monday’s workout</td></tr>
-    <tr><td>Saturday</td><td>Optional easy walking and mobility</td></tr>
-    <tr><td>Sunday</td><td>Recovery</td></tr>
-  </table></div>
-  <p class="muted">Start with 1–2 sets if needed. Rest 1–2 minutes between sets and increase repetitions gradually. For back strength, a securely loaded backpack row can be added if the bag and straps are safe.</p>
-</section>
-
-<section>
-  <h2>Sleep & Recovery</h2>
-  <div class="grid">
-    <div class="stat">Current sleep<strong>&lt; 6 hours</strong></div>
-    <div class="stat">Target sleep<strong>7–9 hours</strong></div>
+<section class="card">
+  <h2>Important: Current Nutrition Approach</h2>
+  <div class="warning">
+    Your long-standing difficulty passing stool, including occasions
+    requiring manual removal, needs prompt medical assessment.
+    This meal plan is not a treatment for constipation or an
+    evacuation disorder.
   </div>
   <ul>
-    <li>Keep a consistent wake-up time.</li>
-    <li>Move bedtime earlier by 15–30 minutes every few days.</li>
-    <li>Avoid caffeine in the last 8 hours before bed.</li>
-    <li>Reduce phone use 30–60 minutes before bedtime.</li>
-    <li>Allow recovery days between workouts.</li>
+    <li>Eat regular, manageable meals.</li>
+    <li>Do not force large meals or protein portions.</li>
+    <li>Do not suddenly increase fibre.</li>
+    <li>Do not start protein powders, mass gainers or laxatives
+        without medical guidance.</li>
+    <li>Adjust foods that clearly worsen your symptoms.</li>
   </ul>
 </section>
 
-<section>
-  <h2>Daily Habit Tracker</h2>
-  <p class="muted" id="habitDate">Tick the habits you complete today. Progress is saved per day.</p>
-  <div class="checklist" id="habits">
-    <label><input type="checkbox"> Completed all 4 meals</label>
-    <label><input type="checkbox"> Reached my protein target</label>
-    <label><input type="checkbox"> Drank enough water</label>
-    <label><input type="checkbox"> Completed workout / recovery</label>
-    <label><input type="checkbox"> Slept 7–9 hours</label>
+<section class="card">
+  <h2>Four-Meal Daily Structure</h2>
+
+  <div class="meal">
+    <span class="tag">Meal 1</span>
+    <h3>Breakfast – 8:00 AM</h3>
+    <ul>
+      <li>2 eggs, boiled or cooked with little oil</li>
+      <li>250 ml milk, if tolerated</li>
+      <li>Small serving of oats or toast</li>
+      <li>1 banana, if tolerated</li>
+    </ul>
+    <p class="muted">
+      If milk causes bloating, don't force it. Discuss suitable
+      alternatives with your doctor.
+    </p>
   </div>
-  <p id="habitProgress">0 of 5 habits completed</p>
-  <div class="progress"><div id="habitBar"></div></div>
-  <button id="resetHabits" class="secondary" type="button">Reset today’s checklist</button>
-</section>
 
-<section>
-  <h2>Weight Progress Tracker</h2>
-  <p class="muted">Weigh yourself in the morning, after using the bathroom and before breakfast. Track 3 mornings per week and compare weekly averages.</p>
-  <div class="form">
-    <div><label for="weightDate">Date</label><input type="date" id="weightDate"></div>
-    <div><label for="weightValue">Weight (kg)</label><input type="number" id="weightValue" step="0.1" min="20" max="200" inputmode="decimal" placeholder="e.g. 50.2"></div>
-    <button id="addWeight" type="button">Add weight</button>
+  <div class="meal">
+    <span class="tag">Meal 2</span>
+    <h3>Lunch – 1:00 PM</h3>
+    <ul>
+      <li>Rice – comfortable portion</li>
+      <li>Well-cooked dal – small serving initially</li>
+      <li>Cooked vegetables that you tolerate</li>
+      <li>Paneer – moderate serving, if tolerated</li>
+    </ul>
   </div>
-  <p class="msg" id="weightMsg" role="alert"></p>
-  <div class="scroll"><table>
-    <thead><tr><th>Date</th><th>Weight</th><th></th></tr></thead>
-    <tbody id="weightRows"></tbody>
-  </table></div>
-  <h3 style="margin-top:16px">Progress to 65 kg</h3>
-  <p id="weightSummary"></p>
-  <p class="muted" id="weightAvg"></p>
-  <div class="progress"><div id="weightBar"></div></div>
-  <p class="muted">If your weekly average does not increase for 2–3 weeks, consider adding 100–150 kcal/day.</p>
+
+  <div class="meal">
+    <span class="tag">Meal 3</span>
+    <h3>Evening Snack – 4:30 PM</h3>
+    <ul>
+      <li>Curd – small serving, if tolerated</li>
+      <li>Banana or another tolerated fruit</li>
+      <li>Toast or another simple snack if hungry</li>
+    </ul>
+  </div>
+
+  <div class="meal">
+    <span class="tag">Meal 4</span>
+    <h3>Dinner – 8:00 PM</h3>
+    <ul>
+      <li>2 rotis or rice, as comfortable</li>
+      <li>Cooked vegetables</li>
+      <li>Paneer or another tolerated protein source</li>
+      <li>Optional chicken or fish when available</li>
+    </ul>
+  </div>
 </section>
 
-<section>
-  <h2>30-Day Consistency Challenge</h2>
-  <p class="muted">Build consistency, not perfection. Tick each day you complete your main habits.</p>
-  <div class="grid" id="challenge"></div>
-  <p id="challengeSummary">0 of 30 days completed</p>
-  <button id="resetChallenge" class="secondary" type="button">Restart challenge</button>
-  <p class="msg" id="challengeMsg"></p>
+<section class="card">
+  <h2>Food Substitution Guide</h2>
+  <table>
+    <tr><th>Food</th><th>Alternative</th></tr>
+    <tr><td>Eggs</td><td>Paneer, if tolerated</td></tr>
+    <tr><td>Milk</td><td>Lactose-free milk, if appropriate</td></tr>
+    <tr><td>Paneer</td><td>Eggs, chicken or fish</td></tr>
+    <tr><td>Dal</td><td>Other tolerated protein sources</td></tr>
+    <tr><td>Rice</td><td>Roti or other preferred grain</td></tr>
+  </table>
+  <p class="muted">
+    Soya, chana, beans and large portions of dal may increase gas
+    in some people. Don't suddenly add them in large quantities.
+  </p>
 </section>
 
-<section>
-  <h2>My Journey Rules</h2>
+<section class="card">
+  <h2>My Protein Journey</h2>
+  <p>
+    We previously discussed gradually increasing protein from
+    approximately 40 g towards 80–90 g.
+  </p>
+  <p class="warning">
+    Do not follow a fixed protein-increase schedule yet.
+    Your doctor should first assess the bowel evacuation problem
+    and help establish an appropriate nutrition target.
+  </p>
+  <p class="muted">
+    Your eventual protein needs will depend on your health,
+    training and weight-gain progress.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Daily Health Checklist</h2>
+  <div id="habits">
+    <label><input type="checkbox"> Ate breakfast</label>
+    <label><input type="checkbox"> Ate lunch</label>
+    <label><input type="checkbox"> Had an evening snack</label>
+    <label><input type="checkbox"> Ate dinner</label>
+    <label><input type="checkbox"> Drank water regularly</label>
+    <label><input type="checkbox"> Took a gentle walk</label>
+    <label><input type="checkbox"> Avoided excessive straining</label>
+    <label><input type="checkbox"> Followed my sleep routine</label>
+  </div>
+  <p id="progress">0 of 8 completed</p>
+  <button class="secondary" onclick="resetHabits()">Reset checklist</button>
+</section>
+
+<section class="card">
+  <h2>My Weight Tracker</h2>
+  <p class="muted">
+    Record morning weight only if tracking is comfortable.
+    Don't make calorie increases based on one day's reading.
+  </p>
+  <label>Date<br><input type="date" id="date"></label>
+  <label>Weight (kg)<br><input type="number" id="weight"
+    min="1" max="300" step="0.1" placeholder="50.0"></label>
+  <button onclick="addWeight()">Save weight</button>
+
+  <table>
+    <thead><tr><th>Date</th><th>Weight</th></tr></thead>
+    <tbody id="records"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>My Priorities</h2>
   <ol>
-    <li>Eat consistently, even on rest days.</li>
-    <li>Prioritize nutritious, calorie-dense foods.</li>
-    <li>Train with good form and progress gradually.</li>
-    <li>Improve sleep and recovery.</li>
-    <li>Track weekly average weight, not daily fluctuations.</li>
-    <li>Do not rush the 65 kg goal.</li>
-    <li>Get a routine medical assessment for your low BMI.</li>
+    <li>Arrange a gastroenterologist appointment promptly.</li>
+    <li>Get your long-standing bowel symptoms assessed.</li>
+    <li>Eat regular, balanced meals without forcing portions.</li>
+    <li>Improve sleep gradually towards 7–9 hours.</li>
+    <li>Start an appropriate strength-training programme
+        after your health assessment.</li>
+    <li>Work towards 65 kg gradually, with medical guidance.</li>
   </ol>
 </section>
 
 </main>
 
 <script>
-(function () {
-  "use strict";
+const checks = document.querySelectorAll('#habits input');
 
-  var START = 50, TARGET = 65, HEIGHT_M = 1.73;
-  var $ = function (id) { return document.getElementById(id); };
+function updateProgress() {
+  const count = [...checks].filter(c => c.checked).length;
+  document.getElementById('progress').textContent =
+    `${count} of 8 completed`;
+}
 
-  var store = {
-    get: function (key, fallback) {
-      try {
-        var raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
-    },
-    set: function (key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-    }
-  };
+checks.forEach(c => c.addEventListener('change', updateProgress));
 
-  function todayStr() {
-    var d = new Date();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return d.getFullYear() + "-" + m + "-" + day;
-  }
+function resetHabits() {
+  checks.forEach(c => c.checked = false);
+  updateProgress();
+}
 
-  /* ---------- Daily habits (saved per date) ---------- */
-  var habitChecks = Array.prototype.slice.call(document.querySelectorAll("#habits input"));
-  var habitLog = store.get("habitLog", {});
-  var today = todayStr();
+let records = JSON.parse(
+  localStorage.getItem('dietWeightRecords') || '[]'
+);
 
-  function renderHabits() {
-    var saved = habitLog[today] || [];
-    habitChecks.forEach(function (c, i) { c.checked = !!saved[i]; });
-    updateHabits();
-  }
-  function updateHabits() {
-    var done = habitChecks.filter(function (c) { return c.checked; }).length;
-    $("habitProgress").textContent = done + " of " + habitChecks.length + " habits completed";
-    $("habitBar").style.width = (done / habitChecks.length * 100) + "%";
-  }
-  habitChecks.forEach(function (c) {
-    c.addEventListener("change", function () {
-      habitLog[today] = habitChecks.map(function (x) { return x.checked; });
-      store.set("habitLog", habitLog);
-      updateHabits();
-    });
+function renderRecords() {
+  const tbody = document.getElementById('records');
+  tbody.innerHTML = '';
+
+  records.forEach(item => {
+    const tr = document.createElement('tr');
+    const date = document.createElement('td');
+    const weight = document.createElement('td');
+    date.textContent = item.date;
+    weight.textContent = item.weight + ' kg';
+    tr.append(date, weight);
+    tbody.appendChild(tr);
   });
-  $("resetHabits").addEventListener("click", function () {
-    delete habitLog[today];
-    store.set("habitLog", habitLog);
-    renderHabits();
-  });
+}
 
-  /* ---------- Weight tracker ---------- */
-  var weights = store.get("myWeights", []);
+function addWeight() {
+  const date = document.getElementById('date').value;
+  const weight = Number(document.getElementById('weight').value);
 
-  function renderWeights() {
-    var rows = $("weightRows");
-    rows.innerHTML = "";
-    weights.forEach(function (entry, index) {
-      var tr = document.createElement("tr");
-      var d = document.createElement("td");
-      var w = document.createElement("td");
-      var a = document.createElement("td");
-      var del = document.createElement("button");
-      d.textContent = entry.date;
-      w.textContent = entry.weight.toFixed(1) + " kg";
-      del.textContent = "Delete";
-      del.className = "danger";
-      del.type = "button";
-      del.addEventListener("click", function () {
-        weights.splice(index, 1);
-        saveWeights();
-      });
-      a.appendChild(del);
-      tr.append(d, w, a);
-      rows.appendChild(tr);
-    });
-
-    var latest = weights.length ? weights[weights.length - 1].weight : START;
-    var gained = latest - START;
-    var remaining = Math.max(0, TARGET - latest);
-    var pct = Math.max(0, Math.min(100, gained / (TARGET - START) * 100));
-
-    $("weightSummary").textContent = "Latest: " + latest.toFixed(1) + " kg | Gained: " +
-      gained.toFixed(1) + " kg | Remaining: " + remaining.toFixed(1) + " kg";
-    $("weightBar").style.width = pct + "%";
-    $("pCurrent").textContent = latest.toFixed(1) + " kg";
-    $("pGain").textContent = remaining.toFixed(1) + " kg";
-    $("pBmi").textContent = (latest / (HEIGHT_M * HEIGHT_M)).toFixed(1);
-
-    var recent = weights.slice(-3);
-    $("weightAvg").textContent = recent.length
-      ? "Average of last " + recent.length + " entries: " +
-        (recent.reduce(function (s, e) { return s + e.weight; }, 0) / recent.length).toFixed(1) + " kg"
-      : "Add a few entries to see your average.";
+  if (!date || !Number.isFinite(weight) || weight < 1 || weight > 300) {
+    alert('Please enter a valid date and weight.');
+    return;
   }
 
-  function saveWeights() {
-    store.set("myWeights", weights);
-    renderWeights();
-  }
+  records.push({date, weight});
+  records.sort((a,b) => a.date.localeCompare(b.date));
+  localStorage.setItem('dietWeightRecords', JSON.stringify(records));
 
-  $("addWeight").addEventListener("click", function () {
-    var date = $("weightDate").value;
-    var weight = Number($("weightValue").value);
-    var msg = $("weightMsg");
-    if (!date || !Number.isFinite(weight) || weight < 20 || weight > 200) {
-      msg.textContent = "Enter a valid date and a weight between 20 and 200 kg.";
-      return;
-    }
-    msg.textContent = "";
-    weights = weights.filter(function (e) { return e.date !== date; });
-    weights.push({ date: date, weight: weight });
-    weights.sort(function (a, b) { return a.date.localeCompare(b.date); });
-    saveWeights();
-    $("weightValue").value = "";
-  });
+  document.getElementById('weight').value = '';
+  renderRecords();
+}
 
-  $("weightDate").value = today;
+document.getElementById('date').value =
+  new Date().toISOString().slice(0,10);
 
-  /* ---------- 30-day challenge ---------- */
-  var challengeDays = store.get("challengeDays", []);
-
-  function renderChallenge() {
-    var box = $("challenge");
-    box.innerHTML = "";
-    for (var i = 0; i < 30; i++) {
-      (function (i) {
-        var label = document.createElement("label");
-        var cb = document.createElement("input");
-        cb.type = "checkbox";
-        cb.checked = !!challengeDays[i];
-        cb.addEventListener("change", function () {
-          challengeDays[i] = cb.checked;
-          store.set("challengeDays", challengeDays);
-          updateChallenge();
-        });
-        label.append(cb, document.createTextNode("Day " + (i + 1)));
-        box.appendChild(label);
-      })(i);
-    }
-    updateChallenge();
-  }
-  function updateChallenge() {
-    var count = 0;
-    for (var i = 0; i < 30; i++) if (challengeDays[i]) count++;
-    $("challengeSummary").textContent = count + " of 30 days completed";
-  }
-
-  var restartArmed = false;
-  $("resetChallenge").addEventListener("click", function () {
-    var btn = this;
-    if (!restartArmed) {
-      restartArmed = true;
-      btn.textContent = "Tap again to confirm";
-      setTimeout(function () { restartArmed = false; btn.textContent = "Restart challenge"; }, 4000);
-      return;
-    }
-    restartArmed = false;
-    btn.textContent = "Restart challenge";
-    challengeDays = [];
-    store.set("challengeDays", challengeDays);
-    renderChallenge();
-  });
-
-  renderHabits();
-  renderWeights();
-  renderChallenge();
-})();
+renderRecords();
+updateProgress();
 </script>
+
 </body>
 </html>
